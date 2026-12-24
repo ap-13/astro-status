@@ -177,6 +177,18 @@ class SavedReplies(unittest.TestCase):
         self.assertIn('Server overloaded', self.read('gaia-esa', 'crossmatch', 'gaia-esa-503.txt', http=503)['detail'])
         self.assertEqual(self.read('gaia-aip', 'query', 'gaia-aip-503.txt', http=503)['detail'], 'HTTP 503: no available server')
         self.assertEqual(self.read('vizier', 'query', 'vizier-cds-404.txt', http=404)['outcome'], 'failed')
+    def test_a_server_side_error_inside_an_ordinary_reply(self):
+        out = self.read('irsa', 'crossmatch', 'irsa-upload-oracle.txt')
+        self.assertEqual(out['outcome'], 'failed'); self.assertIn('ORA-12537', out['detail'])
+        entry = lambda n: c.judge([{**r(720 * i, 'failed'), 'detail': out['detail']} for i in range(n)], False)
+        self.assertEqual((entry(1)['state'], entry(1)['unconfirmed'], entry(2)['state']), ('unknown', True, 'queries_fail'))
+    def test_what_counts_as_the_services_own_error(self):
+        for text in ('ORA-12537: TNS:connection closed', 'ORA-01034: ORACLE not available', 'FATAL: remaining connection slots are reserved', "#Couldn't connect with server", '#No server is available for connection', 'Internal Server Error'):
+            self.assertTrue(c.server_fault(text), text)
+        for text in ('ORA-00904: "DESIGNATON": invalid identifier', 'ORA-00942: table or view does not exist', 'ORA-01722: invalid number', 'UsageFault: BAD_REQUEST: failed to read table t from param:up',
+                     'No catalogue or table was specified or found.', 'Unable to parse Error on line 1: Content is not allowed in prolog', 'Column ra not found', 'id,designation'):
+            self.assertFalse(c.server_fault(text), text)
+            self.assertEqual(c.read_reply(target('irsa')['crossmatch'], self.sky['3C 273'], 200, text.encode())['outcome'], 'wrong_answer')
     def test_403_and_429(self):
         for http in (403, 429): self.assertEqual(self.read('gaia-aip', 'query', 'gaia-aip-503.txt', http=http)['outcome'], 'limited')
 

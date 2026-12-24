@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T05:19:56Z",
+ "generated": "2026-12-24T05:32:10Z",
  "locations": {
   "github": {
    "label": "GitHub Actions",
@@ -15,6 +15,7 @@
   "gavo",
   "mast"
  ],
+ "regular_checks_from": "2027-01-05",
  "incidents": [
   {
    "ids": [
@@ -45,7 +46,8 @@
     "name": "CDS's incident notice",
     "dated": "2026-12-07",
     "says": "Listed as unavailable, with no mirror.",
-    "state": "unavailable"
+    "state": "unavailable",
+    "read": "2026-12-24"
    },
    "policy": "At most 2 million result rows and a 180 arcsec radius. No request limit found.",
    "query_means": "whether the service lists its tables",
@@ -65,8 +67,10 @@
      "limits": "Needs both tables downloaded first. The right choice for big jobs."
     }
    ],
-   "off_reason": "Not checked by us while CDS recovers. Its own notice is shown instead.",
-   "not_checked": "Not checked by us while CDS recovers. Its own notice is shown instead."
+   "off_reason": "Not checked by us while CDS recovers.",
+   "need": "crossmatch",
+   "matches": "2MASS",
+   "not_checked": "Not checked by us while CDS recovers."
   },
   {
    "id": "vizier",
@@ -77,24 +81,26 @@
     "url": "https://cds.unistra.fr/",
     "name": "CDS's incident notice",
     "dated": "2026-12-07",
-    "says": "Degraded. Lists four mirrors.",
-    "state": "degraded"
+    "says": "Degraded. The notice lists four mirrors.",
+    "state": "degraded",
+    "read": "2026-12-24"
    },
    "policy": "No request limit found.",
    "alternatives": [
     {
      "id": "vizier-cfa",
-     "limits": "2MASS, Gaia DR3 and Pan-STARRS. A mirror, and it refuses queries that send a list of positions.",
+     "limits": "2MASS, Gaia DR3 and Pan-STARRS. It refuses queries that send a list of positions.",
      "keep_it_small": true
     },
     {
      "id": "vizier-idia",
-     "limits": "2MASS and Gaia DR3; no Pan-STARRS row came back in our test. A slower mirror.",
+     "limits": "2MASS and Gaia DR3; no Pan-STARRS row came back in our test.",
      "keep_it_small": true
     }
    ],
-   "off_reason": "Not checked by us while CDS recovers. Its own notice is shown instead.",
-   "not_checked": "Not checked by us while CDS recovers. Its own notice is shown instead."
+   "off_reason": "Not checked by us while CDS recovers.",
+   "need": "catalogues",
+   "not_checked": "Not checked by us while CDS recovers."
   },
   {
    "id": "vizier-cfa",
@@ -243,8 +249,9 @@
     "url": "https://cds.unistra.fr/",
     "name": "CDS's incident notice",
     "dated": "2026-12-07",
-    "says": "Doesn't mention TAPVizieR by name.",
-    "state": null
+    "says": "The notice doesn't mention TAPVizieR by name.",
+    "state": null,
+    "read": "2026-12-24"
    },
    "policy": "No request limit found.",
    "max_per_day": 4,
@@ -262,12 +269,14 @@
     {
      "id": "vizier-cfa",
      "for": "query",
-     "limits": "The same catalogues, without ADQL. A mirror, and it refuses queries that send a list of positions.",
+     "limits": "The same catalogues, without ADQL. It refuses queries that send a list of positions.",
      "keep_it_small": true
     }
    ],
-   "off_reason": "Not checked by us while CDS recovers. Its own notice is shown instead.",
-   "not_checked": "Not checked by us while CDS recovers. Its own notice is shown instead."
+   "off_reason": "Not checked by us while CDS recovers.",
+   "need": "catalogues",
+   "matches": "2MASS",
+   "not_checked": "Not checked by us while CDS recovers."
   },
   {
    "id": "simbad",
@@ -278,20 +287,21 @@
     "url": "https://cds.unistra.fr/",
     "name": "CDS's incident notice",
     "dated": "2026-12-07",
-    "says": "Degraded. Lists two mirrors.",
-    "state": "degraded"
+    "says": "Degraded. The notice lists two mirrors.",
+    "state": "degraded",
+    "read": "2026-12-24"
    },
    "policy": "Above about 5 to 10 queries a second you are blocked for up to an hour.",
    "policy_url": "https://astroquery.readthedocs.io/en/latest/simbad/simbad.html",
    "alternatives": [
     {
      "id": "simbad-idia",
-     "limits": "CDS doesn't say how recent its data are. A mirror.",
+     "limits": "CDS doesn't say how recent its data are.",
      "keep_it_small": true
     },
     {
      "id": "simbad-cfa",
-     "limits": "Data only to 14 October 2026. A mirror.",
+     "limits": "Data only to 14 October 2026.",
      "keep_it_small": true
     },
     {
@@ -300,8 +310,10 @@
      "limits": "Galaxies and quasars only."
     }
    ],
-   "off_reason": "Not checked by us while CDS recovers. Its own notice is shown instead.",
-   "not_checked": "Not checked by us while CDS recovers. Its own notice is shown instead."
+   "off_reason": "Not checked by us while CDS recovers.",
+   "need": "names",
+   "matches": "SIMBAD",
+   "not_checked": "Not checked by us while CDS recovers."
   },
   {
    "id": "simbad-idia",
@@ -309,6 +321,7 @@
    "mirror_of": "simbad",
    "group": "b",
    "rate_basis": "CDS's notice explains how to use this mirror from scripts.",
+   "matches": "SIMBAD",
    "query": {
     "state": "working",
     "since": "2026-12-24T05:19:09Z",
@@ -406,14 +419,15 @@
     "url": "https://cds.unistra.fr/",
     "name": "CDS's incident notice",
     "dated": "2026-12-07",
-    "says": "Lists two mirrors.",
-    "state": "degraded"
+    "says": "Degraded. The notice lists two mirrors.",
+    "state": "degraded",
+    "read": "2026-12-24"
    },
    "policy": "No limit of its own found; SIMBAD's is kept.",
    "alternatives": [
     {
      "id": "sesame-idia",
-     "limits": "The same names, through SIMBAD. A mirror.",
+     "limits": "The same names, through SIMBAD.",
      "keep_it_small": true
     },
     {
@@ -421,8 +435,9 @@
      "limits": "Galaxies and quasars only."
     }
    ],
-   "off_reason": "Not checked by us while CDS recovers. Its own notice is shown instead.",
-   "not_checked": "Not checked by us while CDS recovers. Its own notice is shown instead."
+   "off_reason": "Not checked by us while CDS recovers.",
+   "need": "names",
+   "not_checked": "Not checked by us while CDS recovers."
   },
   {
    "id": "sesame-idia",
@@ -466,7 +481,8 @@
     "name": "CDS's incident notice",
     "dated": "2026-12-07",
     "says": "Restored on 27 November.",
-    "state": "restored"
+    "state": "restored",
+    "read": "2026-12-24"
    },
    "policy": "No request limit found.",
    "max_per_day": 4,
@@ -476,8 +492,9 @@
      "limits": "IRSA for infrared surveys, MAST for Pan-STARRS and Hubble. Not as HiPS, and not tested here."
     }
    ],
-   "off_reason": "Not checked by us while CDS recovers. Its own notice is shown instead.",
-   "not_checked": "Not checked by us while CDS recovers. Its own notice is shown instead."
+   "off_reason": "Not checked by us while CDS recovers.",
+   "need": "images",
+   "not_checked": "Not checked by us while CDS recovers."
   },
   {
    "id": "gaia-esa",
@@ -512,6 +529,14 @@
      "limits": "Needs both tables downloaded first. The right choice for big jobs."
     }
    ],
+   "need": "catalogues",
+   "matches": "Gaia DR3",
+   "kindly": {
+    "text": "Without an account, everyone shares one queue and a result stops at 50,000 rows. A free account gives longer run times and no row limit.",
+    "name": "ESA's Gaia archive quotas",
+    "url": "https://www.cosmos.esa.int/web/gaia-users/archive/collaborate#GaiaArchiveUserQuotas"
+   },
+   "earlier": "Before the first run, on 24 December, all 4 cross-matches we tried from Taiwan failed, twice with a message that the server was overloaded.",
    "query": {
     "state": "working",
     "since": "2026-12-24T05:19:16Z",
@@ -565,6 +590,14 @@
      "limits": "The full Gaia tables. Without an account you share one queue of 150 and get at most 50,000 rows; a free account lifts the row limit."
     }
    ],
+   "need": "catalogues",
+   "matches": "Gaia DR3",
+   "kindly": {
+    "text": "Use a synchronous query only if it finishes in a few seconds. For anything longer, submit a job and pick the 30-second, 5-minute or 2-hour queue.",
+    "name": "Gaia@AIP, scripted access",
+    "url": "https://gaia.aip.de/cms/services/scripted-access/"
+   },
+   "official_note": "We found no official status page.",
    "query": {
     "state": "unknown",
     "since": "2026-12-24T05:18:58Z",
@@ -632,7 +665,7 @@
    "group": "c",
    "rate_basis": "Its robots.txt closes the query pages to automated clients.",
    "url": "https://gaia.ari.uni-heidelberg.de/",
-   "off_reason": "Its robots.txt asks automated clients to stay out of the query pages, so this board doesn't check it.",
+   "off_reason": "Not checked by us. Its robots.txt asks automated clients to stay out of its query pages.",
    "alternatives": [
     {
      "id": "gavo",
@@ -648,7 +681,9 @@
      "limits": "The full Gaia tables. Without an account you share one queue of 150 and get at most 50,000 rows; a free account lifts the row limit."
     }
    ],
-   "not_checked": "Its robots.txt asks automated clients to stay out of the query pages, so this board doesn't check it."
+   "need": "catalogues",
+   "official_note": "We found no official status page.",
+   "not_checked": "Not checked by us. Its robots.txt asks automated clients to stay out of its query pages."
   },
   {
    "id": "gavo",
@@ -671,6 +706,14 @@
      "keep_it_small": true
     }
    ],
+   "need": "catalogues",
+   "matches": "Gaia DR3",
+   "kindly": {
+    "text": "If your table is too large to upload with a synchronous query, switch to an asynchronous one.",
+    "name": "GAVO's TAP service page",
+    "url": "https://dc.g-vo.org/__system__/tap/run/info"
+   },
+   "official_note": "We found no official status page.",
    "query": {
     "state": "working",
     "since": "2026-12-24T05:19:01Z",
@@ -747,6 +790,14 @@
      "limits": "Has some Hubble and JWST data. Not checked by us."
     }
    ],
+   "need": "images",
+   "matches": "Gaia DR3",
+   "kindly": {
+    "text": "A result can hold about 500,000 rows. If yours would be larger, narrow the query.",
+    "name": "MAST's API documentation",
+    "url": "https://mast.stsci.edu/api/v0/"
+   },
+   "official_note": "We found no official status page.",
    "query": {
     "state": "working",
     "since": "2026-12-24T05:18:57Z",
@@ -807,13 +858,13 @@
     {
      "id": "vizier-cfa",
      "for": "query",
-     "limits": "2MASS and other published catalogues, not images. A mirror, and it refuses queries that send a list of positions.",
+     "limits": "2MASS and other published catalogues, not images. It refuses queries that send a list of positions.",
      "keep_it_small": true
     },
     {
      "id": "vizier-idia",
      "for": "query",
-     "limits": "2MASS and other published catalogues, not images. A slower mirror.",
+     "limits": "2MASS and other published catalogues, not images.",
      "keep_it_small": true
     },
     {
@@ -822,6 +873,15 @@
      "limits": "Gaia DR3 and the TESS Input Catalog, which also gives 2MASS names. Results to about 500,000 rows."
     }
    ],
+   "need": "images",
+   "matches": "2MASS",
+   "kindly": {
+    "text": "Use synchronous queries for simple searches of small areas, which stop after 5 minutes, and asynchronous ones for large searches.",
+    "name": "IRSA's TAP documentation",
+    "url": "https://irsa.ipac.caltech.edu/docs/program_interface/TAP.html"
+   },
+   "earlier": "Before the first run, on 24 December, a simple query from Taiwan took about 20 seconds over one network and timed out over another.",
+   "official_note": "We found no official status page.",
    "query": {
     "state": "unknown",
     "since": "2026-12-24T05:19:37Z",
@@ -855,7 +915,10 @@
    "crossmatch": {
     "state": "unknown",
     "since": "2026-12-24T05:19:56Z",
-    "note": "It answered, but not as expected. This test has never passed here, so the fault may be ours.",
+    "note": "The last check failed. One more failure would confirm a problem.",
+    "unconfirmed": true,
+    "worked": 0,
+    "of": 1,
     "disagree": false,
     "checked": "2026-12-24T05:19:56Z",
     "stale_after": "2026-12-24T18:49:56Z",
@@ -863,15 +926,19 @@
      "github": {
       "state": "unknown",
       "since": "2026-12-24T05:19:56Z",
-      "note": "It answered, but not as expected. This test has never passed here, so the fault may be ours.",
+      "note": "The last check failed. One more failure would confirm a problem.",
+      "unconfirmed": true,
+      "worked": 0,
+      "of": 1,
       "checked": "2026-12-24T05:19:56Z",
       "fresh": true,
       "last": {
        "seconds": 17.8,
        "object": "OJ 287",
        "http": 200,
-       "outcome": "wrong_answer",
-       "detail": "Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service UsageFault: BAD_REQUEST: ORA-12537: TNS:connection closed"
+       "outcome": "failed",
+       "detail": "Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service UsageFault: BAD_REQUEST: ORA-12537: TNS:connection closed",
+       "corrected": "Saved as 'wrong_answer' on 24 December 2026, before the rule for server-side errors."
       }
      }
     }
@@ -883,22 +950,29 @@
    "group": "b",
    "rate_basis": "NED allows scripts within its guidelines, and asks operators to get in touch first.",
    "url": "https://ned.ipac.caltech.edu/",
-   "off_reason": "NED asks people who run automated checks to get in touch first. This board doesn't check it yet.",
+   "off_reason": "Not checked by us. NED asks people who run automated checks to get in touch first.",
    "policy": "One query a second, and no parallel queries.",
    "policy_url": "https://ned.ipac.caltech.edu/help/guidelines_auto.html",
    "alternatives": [
     {
      "id": "simbad-idia",
-     "limits": "Less complete for galaxies and redshifts. A mirror.",
+     "limits": "Less complete for galaxies and redshifts.",
      "keep_it_small": true
     },
     {
      "id": "sesame-idia",
-     "limits": "Names and positions only. A mirror.",
+     "limits": "Names and positions only.",
      "keep_it_small": true
     }
    ],
-   "not_checked": "NED asks people who run automated checks to get in touch first. This board doesn't check it yet."
+   "need": "names",
+   "kindly": {
+    "text": "Send at most one query a second, wait a second after each reply, and don't run several at once.",
+    "name": "NED's guidelines for automated queries",
+    "url": "https://ned.ipac.caltech.edu/help/guidelines_auto.html"
+   },
+   "official_note": "We found no official status page.",
+   "not_checked": "Not checked by us. NED asks people who run automated checks to get in touch first."
   },
   {
    "id": "sdss",
@@ -910,7 +984,7 @@
    "alternatives": [
     {
      "id": "vizier-cfa",
-     "limits": "The DR16 photometric catalogue, without spectra or images. A mirror, and it refuses queries that send a list of positions.",
+     "limits": "The DR16 photometric catalogue, without spectra or images. It refuses queries that send a list of positions.",
      "keep_it_small": true
     },
     {
@@ -919,6 +993,12 @@
      "limits": "Whole files, not queries. Not tested here."
     }
    ],
+   "need": "images",
+   "earlier": "Before the first run, on 24 December, it answered 4 of our 21 requests from Taiwan.",
+   "official": {
+    "url": "https://www.sdss.org/dr20/data_access/status/",
+    "name": "SDSS's status page"
+   },
    "query": {
     "state": "working",
     "since": "2026-12-24T05:18:57Z",
@@ -962,6 +1042,7 @@
      "limits": "Hubble and JWST data only."
     }
    ],
+   "need": "images",
    "not_checked": "Not checked by us. CADC publishes its own status page."
   },
   {
@@ -985,6 +1066,9 @@
      "limits": "The full Gaia tables. Without an account you share one queue of 150 and get at most 50,000 rows; a free account lifts the row limit."
     }
    ],
+   "need": "catalogues",
+   "earlier": "Before the first run, on 24 December, it answered 1 of our 4 queries from Taiwan.",
+   "official_note": "We found no official status page.",
    "query": {
     "state": "working",
     "since": "2026-12-24T05:19:09Z",
@@ -1024,6 +1108,8 @@
      "limits": "Preprints only, and no citation data."
     }
    ],
+   "need": "papers",
+   "official_note": "Its status page isn't linked here yet.",
    "not_checked": "Not checked by us. A real search needs a personal token."
   },
   {
@@ -1043,6 +1129,12 @@
      "limits": "Not checked by us. Links to publishers' copies and to arXiv."
     }
    ],
+   "need": "papers",
+   "kindly": {
+    "text": "Send at most one request every three seconds, on one connection, counted across all your machines.",
+    "name": "arXiv's API terms",
+    "url": "https://info.arxiv.org/help/api/tou.html"
+   },
    "query": {
     "state": "working",
     "since": "2026-12-24T05:18:57Z",

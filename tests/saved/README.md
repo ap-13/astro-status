@@ -1,1 +1,1 @@
-Replies to scripted requests on 24 December 2026, kept for the tests. The CDS and ESA ones are the text of the page without its HTML.
+Replies to scripted requests on 24 December 2026, kept for the tests. The CDS and ESA ones are the text of the page without its HTML, and the IRSA one is the start of the text, from the first run on GitHub.

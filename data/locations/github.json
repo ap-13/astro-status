@@ -327,14 +327,18 @@
      "seconds": 17.8,
      "object": "OJ 287",
      "http": 200,
-     "outcome": "wrong_answer",
-     "detail": "Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service UsageFault: BAD_REQUEST: ORA-12537: TNS:connection closed"
+     "outcome": "failed",
+     "detail": "Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service UsageFault: BAD_REQUEST: ORA-12537: TNS:connection closed",
+     "corrected": "Saved as 'wrong_answer' on 24 December 2026, before the rule for server-side errors."
     }
    ],
    "proven": false,
    "since": "2026-12-24T05:19:56Z",
    "state": "unknown",
-   "note": "It answered, but not as expected. This test has never passed here, so the fault may be ours."
+   "unconfirmed": true,
+   "note": "The last check failed. One more failure would confirm a problem.",
+   "worked": 0,
+   "of": 1
   }
  },
  "last_run": {

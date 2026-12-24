@@ -130,6 +130,21 @@ def ask(check, values, user_agent, proxy=None):
         return {**result, 'outcome': 'failed', 'detail': f'HTTP {code}: it redirects to ' + re.sub(r'^\w+://([^/:]+).*$', r'\1', onward)}
     return {**result, **read_reply(check, values, result['http'], body)}
 
+# Errors that can only come from the service's own side: its database, its network or its load.
+# Oracle numbers its errors, so only those about connections, start-up and resources count.
+# "ORA-00904: invalid identifier", for example, would be about our query.
+SERVER_FAULT = re.compile(r'''
+    \bORA-(?:12[1-6]\d\d|0001[89]|00020|00257|00600|01033|01034|01089|01652|0311[34]|03135|0403[01]|07445)\b
+    | \bTNS:
+    | remaining\ connection\ slots | too\ many\ (?:connections|clients)
+    | could\ ?n.t\ connect\ (?:to|with)\ (?:the\ )?(?:server|database) | could\ not\ connect\ to\ (?:the\ )?(?:server|database)
+    | no\ server\ is\ available | server\ overloaded | internal\ server\ error | service\ (?:temporarily\ )?unavailable
+    ''', re.I | re.X)
+
+def server_fault(text):
+    """A clear error on the service's side, even inside an ordinary reply."""
+    return bool(SERVER_FAULT.search(text))
+
 def read_reply(check, values, http, body):
     """What a complete reply means. Works the same on a saved reply."""
     if http in (403, 429):
@@ -140,7 +155,11 @@ def read_reply(check, values, http, body):
         good = body[:2] == b'\xff\xd8' and len(body) > 1000
     else:
         good = render(check['expect'], values).encode() in body
-    return {'outcome': 'ok'} if good else {'outcome': 'wrong_answer', 'detail': explain(body) or 'an empty reply'}
+    if good:
+        return {'outcome': 'ok'}
+    if server_fault(body[:20000].decode('utf-8', 'replace')):
+        return {'outcome': 'failed', 'detail': explain(body)}
+    return {'outcome': 'wrong_answer', 'detail': explain(body) or 'an empty reply'}
 
 # ----------------------------------------------------------------- State
 
@@ -394,7 +413,7 @@ def status(config, switches, books, t):
         services.append(s)
     return {'generated': iso(t), 'locations': {h: {'label': b['label'], 'last_run': b['last_run']} for h, b in books.items()},
             'crossmatch_works': [s['id'] for s in services if s.get('crossmatch', {}).get('state') in ('working', 'slow')],
-            'incidents': config['incidents'], 'big_jobs': config['big_jobs'], 'services': services}
+            'regular_checks_from': config['regular_checks_from'], 'incidents': config['incidents'], 'big_jobs': config['big_jobs'], 'services': services}
 
 def table(config, switches, results, label):
     words = {'ok': 'worked', 'failed': '**failed**', 'wrong_answer': '**wrong answer**', 'unreachable': '**unreachable**', 'no_reply': '**no reply**', 'limited': 'limiting our checker'}
