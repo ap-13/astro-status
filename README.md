@@ -71,12 +71,19 @@ One failure on its own is marked `unconfirmed` and changes nothing else. A resul
 - It shows the official status first, where there is one, and says when each check ran.
 - It offers more than one alternative where possible, with their limits, and warns against moving big jobs to small services (`keep_it_small`).
 
+## Publishing
+
+Off. `publish.yml` serves `data/status.json` and nothing else through GitHub Pages, after each run and after each push from the laptop. It does nothing until both are done:
+
+1. **Settings → Pages**: set the source to **GitHub Actions**.
+2. **Settings → Secrets and variables → Actions → Variables**: add `PUBLISH_RESULTS` with the value `yes`.
+
 ## Files
 
 - `services.json`: every address, test query, usage policy, official page and alternative
 - `switches.json`: the off switches
 - `check.py`: the checker. Python's standard library and curl, nothing to install
-- `data/status.json`: what the page reads
+- `data/status.json`: what the page reads. Once published, it is the only file served, at `atharvapatil.xyz/astro-status/status.json`
 - `data/locations/`: recent results from each place
 - `data/history/`: every change of state, by place
 - `save.sh`: commits and pushes one place's results

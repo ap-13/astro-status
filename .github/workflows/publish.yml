@@ -1,0 +1,42 @@
+name: Publish the results file
+
+# Serves data/status.json, and nothing else, through GitHub Pages.
+# Does nothing unless the repository variable PUBLISH_RESULTS is "yes".
+on:
+  workflow_dispatch:
+  workflow_run:            # after a run on GitHub
+    workflows: [Check services]
+    types: [completed]
+  push:                    # after a run on the laptop
+    branches: [main]
+    paths: [data/status.json]
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.PUBLISH_RESULTS == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}status.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - run: mkdir site && cp data/status.json site/
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

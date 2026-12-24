@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T05:32:10Z",
+ "generated": "2026-12-24T05:49:01Z",
  "locations": {
   "github": {
    "label": "GitHub Actions",
@@ -16,6 +16,7 @@
   "mast"
  ],
  "regular_checks_from": "2027-01-05",
+ "earlier_label": "One morning's tests, 24 December",
  "incidents": [
   {
    "ids": [
@@ -43,11 +44,12 @@
    "rate_basis": "CDS documents its API.",
    "official": {
     "url": "https://cds.unistra.fr/",
-    "name": "CDS's incident notice",
+    "name": "CDS's notice",
     "dated": "2026-12-07",
     "says": "Listed as unavailable, with no mirror.",
     "state": "unavailable",
-    "read": "2026-12-24"
+    "read": "2026-12-24",
+    "line": "Unavailable, with no mirror, according to {notice}."
    },
    "policy": "At most 2 million result rows and a 180 arcsec radius. No request limit found.",
    "query_means": "whether the service lists its tables",
@@ -79,11 +81,12 @@
    "rate_basis": "CDS's notice explains how to use VizieR from scripts.",
    "official": {
     "url": "https://cds.unistra.fr/",
-    "name": "CDS's incident notice",
+    "name": "CDS's notice",
     "dated": "2026-12-07",
     "says": "Degraded. The notice lists four mirrors.",
     "state": "degraded",
-    "read": "2026-12-24"
+    "read": "2026-12-24",
+    "line": "Degraded, with four mirrors, according to {notice}."
    },
    "policy": "No request limit found.",
    "alternatives": [
@@ -247,11 +250,12 @@
    "rate_basis": "No statement on automated use found.",
    "official": {
     "url": "https://cds.unistra.fr/",
-    "name": "CDS's incident notice",
+    "name": "CDS's notice",
     "dated": "2026-12-07",
     "says": "The notice doesn't mention TAPVizieR by name.",
     "state": null,
-    "read": "2026-12-24"
+    "read": "2026-12-24",
+    "line": "Not mentioned by name in {notice}."
    },
    "policy": "No request limit found.",
    "max_per_day": 4,
@@ -285,11 +289,12 @@
    "rate_basis": "CDS's notice explains how to use SIMBAD from scripts.",
    "official": {
     "url": "https://cds.unistra.fr/",
-    "name": "CDS's incident notice",
+    "name": "CDS's notice",
     "dated": "2026-12-07",
     "says": "Degraded. The notice lists two mirrors.",
     "state": "degraded",
-    "read": "2026-12-24"
+    "read": "2026-12-24",
+    "line": "Degraded, with two mirrors, according to {notice}."
    },
    "policy": "Above about 5 to 10 queries a second you are blocked for up to an hour.",
    "policy_url": "https://astroquery.readthedocs.io/en/latest/simbad/simbad.html",
@@ -417,11 +422,12 @@
    "rate_basis": "CDS's notice documents the address for scripts.",
    "official": {
     "url": "https://cds.unistra.fr/",
-    "name": "CDS's incident notice",
+    "name": "CDS's notice",
     "dated": "2026-12-07",
     "says": "Degraded. The notice lists two mirrors.",
     "state": "degraded",
-    "read": "2026-12-24"
+    "read": "2026-12-24",
+    "line": "Degraded, with two mirrors, according to {notice}."
    },
    "policy": "No limit of its own found; SIMBAD's is kept.",
    "alternatives": [
@@ -478,11 +484,12 @@
    "rate_basis": "No statement on scripts found.",
    "official": {
     "url": "https://cds.unistra.fr/",
-    "name": "CDS's incident notice",
+    "name": "CDS's notice",
     "dated": "2026-12-07",
     "says": "Restored on 27 November.",
     "state": "restored",
-    "read": "2026-12-24"
+    "read": "2026-12-24",
+    "line": "Restored on 27 November, according to {notice}."
    },
    "policy": "No request limit found.",
    "max_per_day": 4,
@@ -536,7 +543,7 @@
     "name": "ESA's Gaia archive quotas",
     "url": "https://www.cosmos.esa.int/web/gaia-users/archive/collaborate#GaiaArchiveUserQuotas"
    },
-   "earlier": "Before the first run, on 24 December, all 4 cross-matches we tried from Taiwan failed, twice with a message that the server was overloaded.",
+   "earlier": "From Taiwan, none of our 4 cross-matches worked. Two came back with a message that the server was overloaded.",
    "query": {
     "state": "working",
     "since": "2026-12-24T05:19:16Z",
@@ -880,7 +887,7 @@
     "name": "IRSA's TAP documentation",
     "url": "https://irsa.ipac.caltech.edu/docs/program_interface/TAP.html"
    },
-   "earlier": "Before the first run, on 24 December, a simple query from Taiwan took about 20 seconds over one network and timed out over another.",
+   "earlier": "From Taiwan, a simple query took about 20 seconds over one network and timed out over another.",
    "official_note": "We found no official status page.",
    "query": {
     "state": "unknown",
@@ -994,11 +1001,12 @@
     }
    ],
    "need": "images",
-   "earlier": "Before the first run, on 24 December, it answered 4 of our 21 requests from Taiwan.",
+   "earlier": "From Taiwan, it answered 4 of our 21 requests.",
    "official": {
     "url": "https://www.sdss.org/dr20/data_access/status/",
     "name": "SDSS's status page"
    },
+   "place_note": "It often couldn't be reached from Taiwan. That may be the connection from there.",
    "query": {
     "state": "working",
     "since": "2026-12-24T05:18:57Z",
@@ -1067,7 +1075,7 @@
     }
    ],
    "need": "catalogues",
-   "earlier": "Before the first run, on 24 December, it answered 1 of our 4 queries from Taiwan.",
+   "earlier": "From Taiwan, it answered 1 of our 4 queries.",
    "official_note": "We found no official status page.",
    "query": {
     "state": "working",

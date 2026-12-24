@@ -413,7 +413,7 @@ def status(config, switches, books, t):
         services.append(s)
     return {'generated': iso(t), 'locations': {h: {'label': b['label'], 'last_run': b['last_run']} for h, b in books.items()},
             'crossmatch_works': [s['id'] for s in services if s.get('crossmatch', {}).get('state') in ('working', 'slow')],
-            'regular_checks_from': config['regular_checks_from'], 'incidents': config['incidents'], 'big_jobs': config['big_jobs'], 'services': services}
+            'regular_checks_from': config['regular_checks_from'], 'earlier_label': config['earlier_label'], 'incidents': config['incidents'], 'big_jobs': config['big_jobs'], 'services': services}
 
 def table(config, switches, results, label):
     words = {'ok': 'worked', 'failed': '**failed**', 'wrong_answer': '**wrong answer**', 'unreachable': '**unreachable**', 'no_reply': '**no reply**', 'limited': 'limiting our checker'}

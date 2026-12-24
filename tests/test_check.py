@@ -352,7 +352,8 @@ class Board(unittest.TestCase):
         for i, state in (('xmatch', 'unavailable'), ('vizier', 'degraded'), ('hips', 'restored'), ('tapvizier', None)):
             s = self.service({}, i, switches=SWITCHES)
             self.assertEqual((s['official']['state'], s['official']['dated'], 'query' in s, 'crossmatch' in s), (state, '2026-12-07', False, False))
-            self.assertIn('Not checked by us', s['not_checked'])
+            self.assertIn("Not checked by us while CDS recovers", s['not_checked'])
+            self.assertIn('{notice}', s['official']['line']); self.assertEqual(s['official']['read'], '2026-12-24')
         self.assertIn('query', self.service({}, 'vizier-cfa', switches=SWITCHES))
 
     def test_alternatives(self):
