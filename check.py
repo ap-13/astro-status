@@ -348,7 +348,7 @@ def summary(config, target, kind, books, t):
             places[here].update(checked=last['t'], fresh=minutes(when(last['t']), t) <= 2 * wait + 90, last={k: v for k, v in last.items() if k != 't'})
             results += [{**r, 'place': here, 'wait': wait} for r in e['recent']]
     if not places:
-        out = {'state': 'unknown', 'note': 'Not tested yet.'}
+        out = {'state': 'unknown', 'note': 'Not tested in the latest run.'}
     else:
         results.sort(key=lambda r: r['t'])
         newest = results[-1]

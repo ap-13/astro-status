@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T05:49:01Z",
+ "generated": "2026-12-24T12:01:17Z",
  "locations": {
   "github": {
    "label": "GitHub Actions",
@@ -559,7 +559,7 @@
       "worked": 1,
       "of": 1,
       "checked": "2026-12-24T05:19:16Z",
-      "fresh": true,
+      "fresh": false,
       "last": {
        "seconds": 19.0,
        "object": "PG 1553+113",
@@ -571,7 +571,7 @@
    },
    "crossmatch": {
     "state": "unknown",
-    "note": "Not tested yet.",
+    "note": "Not tested in the latest run.",
     "locations": {}
    }
   },
@@ -624,7 +624,7 @@
       "worked": 0,
       "of": 1,
       "checked": "2026-12-24T05:18:58Z",
-      "fresh": true,
+      "fresh": false,
       "last": {
        "seconds": 0.9,
        "object": "3C 273",
@@ -690,6 +690,7 @@
    ],
    "need": "catalogues",
    "official_note": "We found no official status page.",
+   "matches": "Gaia DR3",
    "not_checked": "Not checked by us. Its robots.txt asks automated clients to stay out of its query pages."
   },
   {
@@ -736,7 +737,7 @@
       "worked": 1,
       "of": 1,
       "checked": "2026-12-24T05:19:01Z",
-      "fresh": true,
+      "fresh": false,
       "last": {
        "seconds": 3.8,
        "object": "OJ 287",
@@ -820,7 +821,7 @@
       "worked": 1,
       "of": 1,
       "checked": "2026-12-24T05:18:57Z",
-      "fresh": true,
+      "fresh": false,
       "last": {
        "seconds": 0.5,
        "http": 200,
@@ -908,7 +909,7 @@
       "worked": 0,
       "of": 1,
       "checked": "2026-12-24T05:19:37Z",
-      "fresh": true,
+      "fresh": false,
       "last": {
        "seconds": 40.0,
        "object": "3C 273",
@@ -1092,7 +1093,7 @@
       "worked": 1,
       "of": 1,
       "checked": "2026-12-24T05:19:09Z",
-      "fresh": true,
+      "fresh": false,
       "last": {
        "seconds": 12.4,
        "object": "3C 454.3",
@@ -1158,7 +1159,7 @@
       "worked": 1,
       "of": 1,
       "checked": "2026-12-24T05:18:57Z",
-      "fresh": true,
+      "fresh": false,
       "last": {
        "seconds": 0.1,
        "http": 200,

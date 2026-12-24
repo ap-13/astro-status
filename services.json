@@ -634,7 +634,8 @@
     }
    ],
    "need": "catalogues",
-   "official_note": "We found no official status page."
+   "official_note": "We found no official status page.",
+   "matches": "Gaia DR3"
   },
   {
    "id": "gavo",
