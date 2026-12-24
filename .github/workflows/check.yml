@@ -1,0 +1,31 @@
+name: Check services
+
+# The schedule is off, and stays off until at least 5 January 2027.
+# To turn it on, uncomment the two lines below. Runs with nothing due send nothing.
+# Odd minutes, because GitHub delays or drops runs at busy times such as the start of the hour.
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '11,41 * * * *'
+
+permissions: {}
+
+concurrency:
+  group: checks
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 -m unittest discover -s tests
+      - run: python3 check.py --location github --live
+      - name: Save the results
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          ./save.sh github

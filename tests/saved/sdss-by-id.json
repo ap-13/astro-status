@@ -1,0 +1,20 @@
+[
+  {
+    "TableName": "Table1",
+    "Rows": [
+      {
+        "objID": 1237648720693755918,
+        "ra": 179.689293428393,
+        "dec": -0.454379058425512
+      }
+    ]
+  },
+  {
+    "TableName": "SqlQuery",
+    "Rows": [
+      {
+        "query": "SELECT objID, ra, dec FROM PhotoPrimary WHERE objID=1237648720693755918"
+      }
+    ]
+  }
+]

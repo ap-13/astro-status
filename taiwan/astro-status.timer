@@ -1,0 +1,9 @@
+[Unit]
+Description=Look for due astronomy checks twice an hour, between GitHub's turns
+
+[Timer]
+OnCalendar=*-*-* *:26,56:00
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

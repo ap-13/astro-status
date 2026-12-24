@@ -1,0 +1,8 @@
+[Unit]
+Description=Check the astronomy services that are due (astro-status)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/astro-status/taiwan/run.sh --live
+TimeoutStartSec=10min
+Nice=10
