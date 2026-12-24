@@ -1,0 +1,345 @@
+{
+ "label": "GitHub Actions",
+ "checks": {
+  "arxiv/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:18:57Z",
+     "seconds": 0.1,
+     "http": 200,
+     "outcome": "ok"
+    }
+   ],
+   "proven": true,
+   "since": "2026-12-24T05:18:57Z",
+   "state": "working",
+   "worked": 1,
+   "of": 1
+  },
+  "sdss/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:18:57Z",
+     "seconds": 0.3,
+     "http": 200,
+     "outcome": "ok"
+    }
+   ],
+   "proven": true,
+   "since": "2026-12-24T05:18:57Z",
+   "state": "working",
+   "worked": 1,
+   "of": 1
+  },
+  "mast/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:18:57Z",
+     "seconds": 0.5,
+     "http": 200,
+     "outcome": "ok"
+    }
+   ],
+   "proven": true,
+   "since": "2026-12-24T05:18:57Z",
+   "state": "working",
+   "worked": 1,
+   "of": 1
+  },
+  "gaia-aip/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:18:58Z",
+     "seconds": 0.9,
+     "object": "3C 273",
+     "http": 503,
+     "outcome": "failed",
+     "detail": "HTTP 503: no available server"
+    }
+   ],
+   "proven": false,
+   "since": "2026-12-24T05:18:58Z",
+   "state": "unknown",
+   "unconfirmed": true,
+   "note": "The last check failed. One more failure would confirm a problem.",
+   "worked": 0,
+   "of": 1
+  },
+  "mast/crossmatch": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:18:59Z",
+     "seconds": 0.4,
+     "object": "PG 1553+113",
+     "http": 200,
+     "outcome": "ok"
+    }
+   ],
+   "proven": true,
+   "since": "2026-12-24T05:18:59Z",
+   "state": "working",
+   "worked": 1,
+   "of": 1
+  },
+  "vizier-cfa/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:18:59Z",
+     "seconds": 2.7,
+     "object": "3C 454.3",
+     "http": 200,
+     "outcome": "ok"
+    }
+   ],
+   "proven": true,
+   "since": "2026-12-24T05:18:59Z",
+   "state": "working",
+   "worked": 1,
+   "of": 1
+  },
+  "gaia-aip/crossmatch": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:00Z",
+     "seconds": 0.6,
+     "object": "OJ 287",
+     "http": 503,
+     "outcome": "failed",
+     "detail": "HTTP 503: no available server"
+    }
+   ],
+   "proven": false,
+   "since": "2026-12-24T05:19:00Z",
+   "state": "unknown",
+   "unconfirmed": true,
+   "note": "The last check failed. One more failure would confirm a problem.",
+   "worked": 0,
+   "of": 1
+  },
+  "gavo/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:01Z",
+     "seconds": 3.8,
+     "object": "OJ 287",
+     "http": 200,
+     "outcome": "ok"
+    }
+   ],
+   "proven": true,
+   "since": "2026-12-24T05:19:01Z",
+   "state": "working",
+   "worked": 1,
+   "of": 1
+  },
+  "gavo/crossmatch": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:04Z",
+     "seconds": 2.4,
+     "object": "3C 345",
+     "http": 200,
+     "outcome": "ok"
+    }
+   ],
+   "proven": true,
+   "since": "2026-12-24T05:19:04Z",
+   "state": "working",
+   "worked": 1,
+   "of": 1
+  },
+  "vizier-idia/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:06Z",
+     "seconds": 9.7,
+     "object": "3C 345",
+     "http": 200,
+     "outcome": "ok"
+    }
+   ],
+   "proven": true,
+   "since": "2026-12-24T05:19:06Z",
+   "state": "working",
+   "worked": 1,
+   "of": 1
+  },
+  "vizier-naoj/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:07Z",
+     "seconds": 10.0,
+     "object": "OJ 287",
+     "http": null,
+     "outcome": "unreachable",
+     "detail": "no connection within 10 s"
+    }
+   ],
+   "proven": false,
+   "since": "2026-12-24T05:19:07Z",
+   "state": "unknown",
+   "unconfirmed": true,
+   "note": "The last check failed. One more failure would confirm a problem.",
+   "worked": 0,
+   "of": 1
+  },
+  "datalab/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:09Z",
+     "seconds": 12.4,
+     "object": "3C 454.3",
+     "http": 200,
+     "outcome": "ok"
+    }
+   ],
+   "proven": true,
+   "since": "2026-12-24T05:19:09Z",
+   "state": "working",
+   "worked": 1,
+   "of": 1
+  },
+  "simbad-idia/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:09Z",
+     "seconds": 1.3,
+     "object": "3C 273",
+     "http": 200,
+     "outcome": "ok"
+    }
+   ],
+   "proven": true,
+   "since": "2026-12-24T05:19:09Z",
+   "state": "working",
+   "worked": 1,
+   "of": 1
+  },
+  "simbad-idia/crossmatch": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:12Z",
+     "seconds": 1.6,
+     "object": "OJ 287",
+     "http": 200,
+     "outcome": "ok"
+    }
+   ],
+   "proven": true,
+   "since": "2026-12-24T05:19:12Z",
+   "state": "working",
+   "worked": 1,
+   "of": 1
+  },
+  "sesame-idia/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:15Z",
+     "seconds": 1.3,
+     "object": "PG 1553+113",
+     "http": 200,
+     "outcome": "ok"
+    }
+   ],
+   "proven": true,
+   "since": "2026-12-24T05:19:15Z",
+   "state": "working",
+   "worked": 1,
+   "of": 1
+  },
+  "gaia-esa/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:16Z",
+     "seconds": 19.0,
+     "object": "PG 1553+113",
+     "http": 200,
+     "outcome": "ok"
+    }
+   ],
+   "proven": true,
+   "since": "2026-12-24T05:19:16Z",
+   "state": "working",
+   "worked": 1,
+   "of": 1
+  },
+  "vizier-china/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:22Z",
+     "seconds": 25.0,
+     "object": "PG 1553+113",
+     "http": null,
+     "outcome": "no_reply",
+     "detail": "it accepted the query, then sent nothing useful for 25 s"
+    }
+   ],
+   "proven": false,
+   "since": "2026-12-24T05:19:22Z",
+   "state": "unknown",
+   "unconfirmed": true,
+   "note": "The last check failed. One more failure would confirm a problem.",
+   "worked": 0,
+   "of": 1
+  },
+  "simbad-cfa/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:26Z",
+     "seconds": 25.0,
+     "object": "3C 345",
+     "http": null,
+     "outcome": "no_reply",
+     "detail": "it accepted the query, then sent nothing useful for 25 s"
+    }
+   ],
+   "proven": false,
+   "since": "2026-12-24T05:19:26Z",
+   "state": "unknown",
+   "unconfirmed": true,
+   "note": "The last check failed. One more failure would confirm a problem.",
+   "worked": 0,
+   "of": 1
+  },
+  "irsa/query": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:37Z",
+     "seconds": 40.0,
+     "object": "3C 273",
+     "http": null,
+     "outcome": "no_reply",
+     "detail": "it accepted the query, then sent nothing useful for 40 s"
+    }
+   ],
+   "proven": false,
+   "since": "2026-12-24T05:19:37Z",
+   "state": "unknown",
+   "unconfirmed": true,
+   "note": "The last check failed. One more failure would confirm a problem.",
+   "worked": 0,
+   "of": 1
+  },
+  "irsa/crossmatch": {
+   "recent": [
+    {
+     "t": "2026-12-24T05:19:56Z",
+     "seconds": 17.8,
+     "object": "OJ 287",
+     "http": 200,
+     "outcome": "wrong_answer",
+     "detail": "Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service UsageFault: BAD_REQUEST: ORA-12537: TNS:connection closed"
+    }
+   ],
+   "proven": false,
+   "since": "2026-12-24T05:19:56Z",
+   "state": "unknown",
+   "note": "It answered, but not as expected. This test has never passed here, so the fault may be ours."
+  }
+ },
+ "last_run": {
+  "started": "2026-12-24T05:18:57Z",
+  "finished": "2026-12-24T05:19:56Z",
+  "requests": 20
+ }
+}

@@ -1,0 +1,1072 @@
+{
+ "generated": "2026-12-24T05:19:56Z",
+ "locations": {
+  "github": {
+   "label": "GitHub Actions",
+   "last_run": {
+    "started": "2026-12-24T05:18:57Z",
+    "finished": "2026-12-24T05:19:56Z",
+    "requests": 20
+   }
+  }
+ },
+ "crossmatch_works": [
+  "simbad-idia",
+  "gavo",
+  "mast"
+ ],
+ "incidents": [
+  {
+   "ids": [
+    "xmatch",
+    "vizier",
+    "tapvizier",
+    "simbad",
+    "sesame",
+    "hips"
+   ],
+   "text": "CDS is recovering from a cybersecurity incident.",
+   "since": "2026-10-28",
+   "source": "https://bsky.app/profile/cdsportal.bsky.social"
+  }
+ ],
+ "big_jobs": {
+  "text": "Don't move a big job to a small service or a mirror. Download the tables and match them on your own computer.",
+  "tool": "https://www.star.bristol.ac.uk/mbt/topcat/"
+ },
+ "services": [
+  {
+   "id": "xmatch",
+   "name": "CDS X-Match",
+   "group": "a",
+   "rate_basis": "CDS documents its API.",
+   "official": {
+    "url": "https://cds.unistra.fr/",
+    "name": "CDS's incident notice",
+    "dated": "2026-12-07",
+    "says": "Listed as unavailable, with no mirror.",
+    "state": "unavailable"
+   },
+   "policy": "At most 2 million result rows and a 180 arcsec radius. No request limit found.",
+   "query_means": "whether the service lists its tables",
+   "alternatives": [
+    {
+     "id": "mast",
+     "limits": "Gaia DR3 and the TESS Input Catalog, which also gives 2MASS names. Results to about 500,000 rows."
+    },
+    {
+     "id": "gavo",
+     "limits": "Gaia DR3 and DR4 with fewer columns than the full table. Uploads to 20 MB.",
+     "keep_it_small": true
+    },
+    {
+     "name": "TOPCAT or Aladin Desktop, on your own computer",
+     "url": "https://www.star.bristol.ac.uk/mbt/topcat/",
+     "limits": "Needs both tables downloaded first. The right choice for big jobs."
+    }
+   ],
+   "off_reason": "Not checked by us while CDS recovers. Its own notice is shown instead.",
+   "not_checked": "Not checked by us while CDS recovers. Its own notice is shown instead."
+  },
+  {
+   "id": "vizier",
+   "name": "VizieR",
+   "group": "a",
+   "rate_basis": "CDS's notice explains how to use VizieR from scripts.",
+   "official": {
+    "url": "https://cds.unistra.fr/",
+    "name": "CDS's incident notice",
+    "dated": "2026-12-07",
+    "says": "Degraded. Lists four mirrors.",
+    "state": "degraded"
+   },
+   "policy": "No request limit found.",
+   "alternatives": [
+    {
+     "id": "vizier-cfa",
+     "limits": "2MASS, Gaia DR3 and Pan-STARRS. A mirror, and it refuses queries that send a list of positions.",
+     "keep_it_small": true
+    },
+    {
+     "id": "vizier-idia",
+     "limits": "2MASS and Gaia DR3; no Pan-STARRS row came back in our test. A slower mirror.",
+     "keep_it_small": true
+    }
+   ],
+   "off_reason": "Not checked by us while CDS recovers. Its own notice is shown instead.",
+   "not_checked": "Not checked by us while CDS recovers. Its own notice is shown instead."
+  },
+  {
+   "id": "vizier-cfa",
+   "name": "VizieR mirror, CfA (US)",
+   "mirror_of": "vizier",
+   "group": "b",
+   "rate_basis": "CDS's notice explains how to use this mirror from scripts.",
+   "query": {
+    "state": "working",
+    "since": "2026-12-24T05:18:59Z",
+    "worked": 1,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:18:59Z",
+    "stale_after": "2026-12-24T09:48:59Z",
+    "locations": {
+     "github": {
+      "state": "working",
+      "since": "2026-12-24T05:18:59Z",
+      "worked": 1,
+      "of": 1,
+      "checked": "2026-12-24T05:18:59Z",
+      "fresh": true,
+      "last": {
+       "seconds": 2.7,
+       "object": "3C 454.3",
+       "http": 200,
+       "outcome": "ok"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "vizier-idia",
+   "name": "VizieR mirror, IDIA (South Africa)",
+   "mirror_of": "vizier",
+   "group": "b",
+   "rate_basis": "CDS's notice explains how to use this mirror from scripts.",
+   "query": {
+    "state": "working",
+    "since": "2026-12-24T05:19:06Z",
+    "worked": 1,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:19:06Z",
+    "stale_after": "2026-12-24T09:49:06Z",
+    "locations": {
+     "github": {
+      "state": "working",
+      "since": "2026-12-24T05:19:06Z",
+      "worked": 1,
+      "of": 1,
+      "checked": "2026-12-24T05:19:06Z",
+      "fresh": true,
+      "last": {
+       "seconds": 9.7,
+       "object": "3C 345",
+       "http": 200,
+       "outcome": "ok"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "vizier-naoj",
+   "name": "VizieR mirror, NAOJ (Japan)",
+   "mirror_of": "vizier",
+   "group": "b",
+   "rate_basis": "CDS's notice explains how to use this mirror from scripts.",
+   "query": {
+    "state": "unknown",
+    "since": "2026-12-24T05:19:07Z",
+    "note": "The last check failed. One more failure would confirm a problem.",
+    "unconfirmed": true,
+    "worked": 0,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:19:07Z",
+    "stale_after": "2026-12-24T09:49:07Z",
+    "locations": {
+     "github": {
+      "state": "unknown",
+      "since": "2026-12-24T05:19:07Z",
+      "note": "The last check failed. One more failure would confirm a problem.",
+      "unconfirmed": true,
+      "worked": 0,
+      "of": 1,
+      "checked": "2026-12-24T05:19:07Z",
+      "fresh": true,
+      "last": {
+       "seconds": 10.0,
+       "object": "OJ 287",
+       "http": null,
+       "outcome": "unreachable",
+       "detail": "no connection within 10 s"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "vizier-china",
+   "name": "VizieR mirror, China-VO",
+   "mirror_of": "vizier",
+   "group": "b",
+   "rate_basis": "CDS's notice explains how to use this mirror from scripts.",
+   "query": {
+    "state": "unknown",
+    "since": "2026-12-24T05:19:22Z",
+    "note": "The last check failed. One more failure would confirm a problem.",
+    "unconfirmed": true,
+    "worked": 0,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:19:22Z",
+    "stale_after": "2026-12-24T09:49:22Z",
+    "locations": {
+     "github": {
+      "state": "unknown",
+      "since": "2026-12-24T05:19:22Z",
+      "note": "The last check failed. One more failure would confirm a problem.",
+      "unconfirmed": true,
+      "worked": 0,
+      "of": 1,
+      "checked": "2026-12-24T05:19:22Z",
+      "fresh": true,
+      "last": {
+       "seconds": 25.0,
+       "object": "PG 1553+113",
+       "http": null,
+       "outcome": "no_reply",
+       "detail": "it accepted the query, then sent nothing useful for 25 s"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "tapvizier",
+   "name": "TAPVizieR",
+   "group": "a",
+   "rate_basis": "No statement on automated use found.",
+   "official": {
+    "url": "https://cds.unistra.fr/",
+    "name": "CDS's incident notice",
+    "dated": "2026-12-07",
+    "says": "Doesn't mention TAPVizieR by name.",
+    "state": null
+   },
+   "policy": "No request limit found.",
+   "max_per_day": 4,
+   "alternatives": [
+    {
+     "id": "gavo",
+     "limits": "Gaia DR3 and DR4 with fewer columns than the full table. Uploads to 20 MB.",
+     "keep_it_small": true
+    },
+    {
+     "id": "mast",
+     "for": "crossmatch",
+     "limits": "Gaia DR3 and the TESS Input Catalog, which also gives 2MASS names. Results to about 500,000 rows."
+    },
+    {
+     "id": "vizier-cfa",
+     "for": "query",
+     "limits": "The same catalogues, without ADQL. A mirror, and it refuses queries that send a list of positions.",
+     "keep_it_small": true
+    }
+   ],
+   "off_reason": "Not checked by us while CDS recovers. Its own notice is shown instead.",
+   "not_checked": "Not checked by us while CDS recovers. Its own notice is shown instead."
+  },
+  {
+   "id": "simbad",
+   "name": "SIMBAD",
+   "group": "a",
+   "rate_basis": "CDS's notice explains how to use SIMBAD from scripts.",
+   "official": {
+    "url": "https://cds.unistra.fr/",
+    "name": "CDS's incident notice",
+    "dated": "2026-12-07",
+    "says": "Degraded. Lists two mirrors.",
+    "state": "degraded"
+   },
+   "policy": "Above about 5 to 10 queries a second you are blocked for up to an hour.",
+   "policy_url": "https://astroquery.readthedocs.io/en/latest/simbad/simbad.html",
+   "alternatives": [
+    {
+     "id": "simbad-idia",
+     "limits": "CDS doesn't say how recent its data are. A mirror.",
+     "keep_it_small": true
+    },
+    {
+     "id": "simbad-cfa",
+     "limits": "Data only to 14 October 2026. A mirror.",
+     "keep_it_small": true
+    },
+    {
+     "id": "ned",
+     "for": "query",
+     "limits": "Galaxies and quasars only."
+    }
+   ],
+   "off_reason": "Not checked by us while CDS recovers. Its own notice is shown instead.",
+   "not_checked": "Not checked by us while CDS recovers. Its own notice is shown instead."
+  },
+  {
+   "id": "simbad-idia",
+   "name": "SIMBAD mirror, IDIA (South Africa)",
+   "mirror_of": "simbad",
+   "group": "b",
+   "rate_basis": "CDS's notice explains how to use this mirror from scripts.",
+   "query": {
+    "state": "working",
+    "since": "2026-12-24T05:19:09Z",
+    "worked": 1,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:19:09Z",
+    "stale_after": "2026-12-24T09:49:09Z",
+    "locations": {
+     "github": {
+      "state": "working",
+      "since": "2026-12-24T05:19:09Z",
+      "worked": 1,
+      "of": 1,
+      "checked": "2026-12-24T05:19:09Z",
+      "fresh": true,
+      "last": {
+       "seconds": 1.3,
+       "object": "3C 273",
+       "http": 200,
+       "outcome": "ok"
+      }
+     }
+    }
+   },
+   "crossmatch": {
+    "state": "working",
+    "since": "2026-12-24T05:19:12Z",
+    "worked": 1,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:19:12Z",
+    "stale_after": "2026-12-24T18:49:12Z",
+    "locations": {
+     "github": {
+      "state": "working",
+      "since": "2026-12-24T05:19:12Z",
+      "worked": 1,
+      "of": 1,
+      "checked": "2026-12-24T05:19:12Z",
+      "fresh": true,
+      "last": {
+       "seconds": 1.6,
+       "object": "OJ 287",
+       "http": 200,
+       "outcome": "ok"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "simbad-cfa",
+   "name": "SIMBAD mirror, CfA (US)",
+   "mirror_of": "simbad",
+   "group": "b",
+   "rate_basis": "CDS's notice explains how to use this mirror from scripts.",
+   "query": {
+    "state": "unknown",
+    "since": "2026-12-24T05:19:26Z",
+    "note": "The last check failed. One more failure would confirm a problem.",
+    "unconfirmed": true,
+    "worked": 0,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:19:26Z",
+    "stale_after": "2026-12-24T09:49:26Z",
+    "locations": {
+     "github": {
+      "state": "unknown",
+      "since": "2026-12-24T05:19:26Z",
+      "note": "The last check failed. One more failure would confirm a problem.",
+      "unconfirmed": true,
+      "worked": 0,
+      "of": 1,
+      "checked": "2026-12-24T05:19:26Z",
+      "fresh": true,
+      "last": {
+       "seconds": 25.0,
+       "object": "3C 345",
+       "http": null,
+       "outcome": "no_reply",
+       "detail": "it accepted the query, then sent nothing useful for 25 s"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "sesame",
+   "name": "Sesame",
+   "group": "a",
+   "rate_basis": "CDS's notice documents the address for scripts.",
+   "official": {
+    "url": "https://cds.unistra.fr/",
+    "name": "CDS's incident notice",
+    "dated": "2026-12-07",
+    "says": "Lists two mirrors.",
+    "state": "degraded"
+   },
+   "policy": "No limit of its own found; SIMBAD's is kept.",
+   "alternatives": [
+    {
+     "id": "sesame-idia",
+     "limits": "The same names, through SIMBAD. A mirror.",
+     "keep_it_small": true
+    },
+    {
+     "id": "ned",
+     "limits": "Galaxies and quasars only."
+    }
+   ],
+   "off_reason": "Not checked by us while CDS recovers. Its own notice is shown instead.",
+   "not_checked": "Not checked by us while CDS recovers. Its own notice is shown instead."
+  },
+  {
+   "id": "sesame-idia",
+   "name": "Sesame mirror, IDIA (South Africa)",
+   "mirror_of": "sesame",
+   "group": "b",
+   "rate_basis": "CDS's notice explains how to use this mirror from scripts.",
+   "query": {
+    "state": "working",
+    "since": "2026-12-24T05:19:15Z",
+    "worked": 1,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:19:15Z",
+    "stale_after": "2026-12-24T09:49:15Z",
+    "locations": {
+     "github": {
+      "state": "working",
+      "since": "2026-12-24T05:19:15Z",
+      "worked": 1,
+      "of": 1,
+      "checked": "2026-12-24T05:19:15Z",
+      "fresh": true,
+      "last": {
+       "seconds": 1.3,
+       "object": "PG 1553+113",
+       "http": 200,
+       "outcome": "ok"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "hips",
+   "name": "Aladin / HiPS",
+   "group": "a",
+   "rate_basis": "No statement on scripts found.",
+   "official": {
+    "url": "https://cds.unistra.fr/",
+    "name": "CDS's incident notice",
+    "dated": "2026-12-07",
+    "says": "Restored on 27 November.",
+    "state": "restored"
+   },
+   "policy": "No request limit found.",
+   "max_per_day": 4,
+   "alternatives": [
+    {
+     "name": "Images from the archive that made them",
+     "limits": "IRSA for infrared surveys, MAST for Pan-STARRS and Hubble. Not as HiPS, and not tested here."
+    }
+   ],
+   "off_reason": "Not checked by us while CDS recovers. Its own notice is shown instead.",
+   "not_checked": "Not checked by us while CDS recovers. Its own notice is shown instead."
+  },
+  {
+   "id": "gaia-esa",
+   "name": "ESA Gaia archive",
+   "group": "b",
+   "rate_basis": "ESA documents scripted access.",
+   "official": {
+    "url": "https://www.cosmos.esa.int/web/gaia/news",
+    "name": "Gaia news, where ESA announces downtime"
+   },
+   "policy": "Without an account: 60 s per query, 50,000 rows, and one queue of 150 shared by all anonymous users.",
+   "policy_url": "https://www.cosmos.esa.int/web/gaia-users/archive/collaborate#GaiaArchiveUserQuotas",
+   "min_minutes_all_locations": 60,
+   "alternatives": [
+    {
+     "id": "gavo",
+     "limits": "Gaia DR3 and DR4 with fewer columns than the full table. Uploads to 20 MB.",
+     "keep_it_small": true
+    },
+    {
+     "id": "mast",
+     "limits": "Gaia DR3 and the TESS Input Catalog, which also gives 2MASS names. Results to about 500,000 rows."
+    },
+    {
+     "id": "gaia-aip",
+     "limits": "Full Gaia tables, DR1 to DR4. Uploads to 10 MB.",
+     "keep_it_small": true
+    },
+    {
+     "name": "TOPCAT or Aladin Desktop, on your own computer",
+     "url": "https://www.star.bristol.ac.uk/mbt/topcat/",
+     "limits": "Needs both tables downloaded first. The right choice for big jobs."
+    }
+   ],
+   "query": {
+    "state": "working",
+    "since": "2026-12-24T05:19:16Z",
+    "worked": 1,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:19:16Z",
+    "stale_after": "2026-12-24T07:49:16Z",
+    "locations": {
+     "github": {
+      "state": "working",
+      "since": "2026-12-24T05:19:16Z",
+      "worked": 1,
+      "of": 1,
+      "checked": "2026-12-24T05:19:16Z",
+      "fresh": true,
+      "last": {
+       "seconds": 19.0,
+       "object": "PG 1553+113",
+       "http": 200,
+       "outcome": "ok"
+      }
+     }
+    }
+   },
+   "crossmatch": {
+    "state": "unknown",
+    "note": "Not tested yet.",
+    "locations": {}
+   }
+  },
+  {
+   "id": "gaia-aip",
+   "name": "Gaia@AIP",
+   "group": "b",
+   "rate_basis": "AIP documents scripted access.",
+   "policy": "Uploads to 10 MB. Job queues of 30 s, 5 min and 2 h.",
+   "policy_url": "https://gaia.aip.de/cms/services/scripted-access/",
+   "alternatives": [
+    {
+     "id": "gavo",
+     "limits": "Gaia DR3 and DR4 with fewer columns than the full table. Uploads to 20 MB.",
+     "keep_it_small": true
+    },
+    {
+     "id": "mast",
+     "limits": "Gaia DR3 and the TESS Input Catalog, which also gives 2MASS names. Results to about 500,000 rows."
+    },
+    {
+     "id": "gaia-esa",
+     "limits": "The full Gaia tables. Without an account you share one queue of 150 and get at most 50,000 rows; a free account lifts the row limit."
+    }
+   ],
+   "query": {
+    "state": "unknown",
+    "since": "2026-12-24T05:18:58Z",
+    "note": "The last check failed. One more failure would confirm a problem.",
+    "unconfirmed": true,
+    "worked": 0,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:18:58Z",
+    "stale_after": "2026-12-24T07:48:58Z",
+    "locations": {
+     "github": {
+      "state": "unknown",
+      "since": "2026-12-24T05:18:58Z",
+      "note": "The last check failed. One more failure would confirm a problem.",
+      "unconfirmed": true,
+      "worked": 0,
+      "of": 1,
+      "checked": "2026-12-24T05:18:58Z",
+      "fresh": true,
+      "last": {
+       "seconds": 0.9,
+       "object": "3C 273",
+       "http": 503,
+       "outcome": "failed",
+       "detail": "HTTP 503: no available server"
+      }
+     }
+    }
+   },
+   "crossmatch": {
+    "state": "unknown",
+    "since": "2026-12-24T05:19:00Z",
+    "note": "The last check failed. One more failure would confirm a problem.",
+    "unconfirmed": true,
+    "worked": 0,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:19:00Z",
+    "stale_after": "2026-12-24T18:49:00Z",
+    "locations": {
+     "github": {
+      "state": "unknown",
+      "since": "2026-12-24T05:19:00Z",
+      "note": "The last check failed. One more failure would confirm a problem.",
+      "unconfirmed": true,
+      "worked": 0,
+      "of": 1,
+      "checked": "2026-12-24T05:19:00Z",
+      "fresh": true,
+      "last": {
+       "seconds": 0.6,
+       "object": "OJ 287",
+       "http": 503,
+       "outcome": "failed",
+       "detail": "HTTP 503: no available server"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "gaia-ari",
+   "name": "Gaia@ARI",
+   "group": "c",
+   "rate_basis": "Its robots.txt closes the query pages to automated clients.",
+   "url": "https://gaia.ari.uni-heidelberg.de/",
+   "off_reason": "Its robots.txt asks automated clients to stay out of the query pages, so this board doesn't check it.",
+   "alternatives": [
+    {
+     "id": "gavo",
+     "limits": "Gaia DR3 and DR4 with fewer columns than the full table. Uploads to 20 MB.",
+     "keep_it_small": true
+    },
+    {
+     "id": "mast",
+     "limits": "Gaia DR3 and the TESS Input Catalog, which also gives 2MASS names. Results to about 500,000 rows."
+    },
+    {
+     "id": "gaia-esa",
+     "limits": "The full Gaia tables. Without an account you share one queue of 150 and get at most 50,000 rows; a free account lifts the row limit."
+    }
+   ],
+   "not_checked": "Its robots.txt asks automated clients to stay out of the query pages, so this board doesn't check it."
+  },
+  {
+   "id": "gavo",
+   "name": "GAVO",
+   "group": "b",
+   "rate_basis": "GAVO documents its TAP service for client programs.",
+   "policy": "Uploads to 20 MB. 20 s default run time. 20,000 rows by default, 16 million at most.",
+   "alternatives": [
+    {
+     "id": "mast",
+     "limits": "Gaia DR3 and the TESS Input Catalog, which also gives 2MASS names. Results to about 500,000 rows."
+    },
+    {
+     "id": "gaia-esa",
+     "limits": "The full Gaia tables. Without an account you share one queue of 150 and get at most 50,000 rows; a free account lifts the row limit."
+    },
+    {
+     "id": "gaia-aip",
+     "limits": "Full Gaia tables, DR1 to DR4. Uploads to 10 MB.",
+     "keep_it_small": true
+    }
+   ],
+   "query": {
+    "state": "working",
+    "since": "2026-12-24T05:19:01Z",
+    "worked": 1,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:19:01Z",
+    "stale_after": "2026-12-24T07:49:01Z",
+    "locations": {
+     "github": {
+      "state": "working",
+      "since": "2026-12-24T05:19:01Z",
+      "worked": 1,
+      "of": 1,
+      "checked": "2026-12-24T05:19:01Z",
+      "fresh": true,
+      "last": {
+       "seconds": 3.8,
+       "object": "OJ 287",
+       "http": 200,
+       "outcome": "ok"
+      }
+     }
+    }
+   },
+   "crossmatch": {
+    "state": "working",
+    "since": "2026-12-24T05:19:04Z",
+    "worked": 1,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:19:04Z",
+    "stale_after": "2026-12-24T18:49:04Z",
+    "locations": {
+     "github": {
+      "state": "working",
+      "since": "2026-12-24T05:19:04Z",
+      "worked": 1,
+      "of": 1,
+      "checked": "2026-12-24T05:19:04Z",
+      "fresh": true,
+      "last": {
+       "seconds": 2.4,
+       "object": "3C 345",
+       "http": 200,
+       "outcome": "ok"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "mast",
+   "name": "MAST",
+   "group": "b",
+   "rate_basis": "MAST documents its API for scripts.",
+   "policy": "Results to about 500,000 rows.",
+   "policy_url": "https://mast.stsci.edu/api/v0/",
+   "alternatives": [
+    {
+     "id": "gavo",
+     "for": "crossmatch",
+     "limits": "Gaia DR3 and DR4 with fewer columns than the full table. Uploads to 20 MB.",
+     "keep_it_small": true
+    },
+    {
+     "id": "gaia-esa",
+     "for": "crossmatch",
+     "limits": "The full Gaia tables. Without an account you share one queue of 150 and get at most 50,000 rows; a free account lifts the row limit."
+    },
+    {
+     "id": "cadc",
+     "for": "query",
+     "limits": "Has some Hubble and JWST data. Not checked by us."
+    }
+   ],
+   "query": {
+    "state": "working",
+    "since": "2026-12-24T05:18:57Z",
+    "worked": 1,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:18:57Z",
+    "stale_after": "2026-12-24T07:48:57Z",
+    "locations": {
+     "github": {
+      "state": "working",
+      "since": "2026-12-24T05:18:57Z",
+      "worked": 1,
+      "of": 1,
+      "checked": "2026-12-24T05:18:57Z",
+      "fresh": true,
+      "last": {
+       "seconds": 0.5,
+       "http": 200,
+       "outcome": "ok"
+      }
+     }
+    }
+   },
+   "crossmatch": {
+    "state": "working",
+    "since": "2026-12-24T05:18:59Z",
+    "worked": 1,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:18:59Z",
+    "stale_after": "2026-12-24T18:48:59Z",
+    "locations": {
+     "github": {
+      "state": "working",
+      "since": "2026-12-24T05:18:59Z",
+      "worked": 1,
+      "of": 1,
+      "checked": "2026-12-24T05:18:59Z",
+      "fresh": true,
+      "last": {
+       "seconds": 0.4,
+       "object": "PG 1553+113",
+       "http": 200,
+       "outcome": "ok"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "irsa",
+   "name": "IRSA",
+   "group": "b",
+   "rate_basis": "IRSA documents its API for scripts.",
+   "policy": "No request limit found.",
+   "alternatives": [
+    {
+     "id": "vizier-cfa",
+     "for": "query",
+     "limits": "2MASS and other published catalogues, not images. A mirror, and it refuses queries that send a list of positions.",
+     "keep_it_small": true
+    },
+    {
+     "id": "vizier-idia",
+     "for": "query",
+     "limits": "2MASS and other published catalogues, not images. A slower mirror.",
+     "keep_it_small": true
+    },
+    {
+     "id": "mast",
+     "for": "crossmatch",
+     "limits": "Gaia DR3 and the TESS Input Catalog, which also gives 2MASS names. Results to about 500,000 rows."
+    }
+   ],
+   "query": {
+    "state": "unknown",
+    "since": "2026-12-24T05:19:37Z",
+    "note": "The last check failed. One more failure would confirm a problem.",
+    "unconfirmed": true,
+    "worked": 0,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:19:37Z",
+    "stale_after": "2026-12-24T07:49:37Z",
+    "locations": {
+     "github": {
+      "state": "unknown",
+      "since": "2026-12-24T05:19:37Z",
+      "note": "The last check failed. One more failure would confirm a problem.",
+      "unconfirmed": true,
+      "worked": 0,
+      "of": 1,
+      "checked": "2026-12-24T05:19:37Z",
+      "fresh": true,
+      "last": {
+       "seconds": 40.0,
+       "object": "3C 273",
+       "http": null,
+       "outcome": "no_reply",
+       "detail": "it accepted the query, then sent nothing useful for 40 s"
+      }
+     }
+    }
+   },
+   "crossmatch": {
+    "state": "unknown",
+    "since": "2026-12-24T05:19:56Z",
+    "note": "It answered, but not as expected. This test has never passed here, so the fault may be ours.",
+    "disagree": false,
+    "checked": "2026-12-24T05:19:56Z",
+    "stale_after": "2026-12-24T18:49:56Z",
+    "locations": {
+     "github": {
+      "state": "unknown",
+      "since": "2026-12-24T05:19:56Z",
+      "note": "It answered, but not as expected. This test has never passed here, so the fault may be ours.",
+      "checked": "2026-12-24T05:19:56Z",
+      "fresh": true,
+      "last": {
+       "seconds": 17.8,
+       "object": "OJ 287",
+       "http": 200,
+       "outcome": "wrong_answer",
+       "detail": "Caltech/IPAC-IRSA IVOA Table Access Protocol (sync) Service UsageFault: BAD_REQUEST: ORA-12537: TNS:connection closed"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "ned",
+   "name": "NED",
+   "group": "b",
+   "rate_basis": "NED allows scripts within its guidelines, and asks operators to get in touch first.",
+   "url": "https://ned.ipac.caltech.edu/",
+   "off_reason": "NED asks people who run automated checks to get in touch first. This board doesn't check it yet.",
+   "policy": "One query a second, and no parallel queries.",
+   "policy_url": "https://ned.ipac.caltech.edu/help/guidelines_auto.html",
+   "alternatives": [
+    {
+     "id": "simbad-idia",
+     "limits": "Less complete for galaxies and redshifts. A mirror.",
+     "keep_it_small": true
+    },
+    {
+     "id": "sesame-idia",
+     "limits": "Names and positions only. A mirror.",
+     "keep_it_small": true
+    }
+   ],
+   "not_checked": "NED asks people who run automated checks to get in touch first. This board doesn't check it yet."
+  },
+  {
+   "id": "sdss",
+   "name": "SDSS SkyServer",
+   "group": "c",
+   "rate_basis": "No current statement on automated use found.",
+   "policy": "60 queries a minute, from an old (DR9) help page.",
+   "max_per_day": 4,
+   "alternatives": [
+    {
+     "id": "vizier-cfa",
+     "limits": "The DR16 photometric catalogue, without spectra or images. A mirror, and it refuses queries that send a list of positions.",
+     "keep_it_small": true
+    },
+    {
+     "name": "SDSS bulk files",
+     "url": "https://dr20.sdss.org/sas",
+     "limits": "Whole files, not queries. Not tested here."
+    }
+   ],
+   "query": {
+    "state": "working",
+    "since": "2026-12-24T05:18:57Z",
+    "worked": 1,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:18:57Z",
+    "stale_after": "2026-12-24T12:48:57Z",
+    "locations": {
+     "github": {
+      "state": "working",
+      "since": "2026-12-24T05:18:57Z",
+      "worked": 1,
+      "of": 1,
+      "checked": "2026-12-24T05:18:57Z",
+      "fresh": true,
+      "last": {
+       "seconds": 0.3,
+       "http": 200,
+       "outcome": "ok"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "cadc",
+   "name": "CADC",
+   "group": "a",
+   "rate_basis": "Not checked by us.",
+   "official": {
+    "url": "https://cadc.statuspage.io/",
+    "name": "CADC's status page"
+   },
+   "url": "https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/",
+   "off_reason": "Not checked by us. CADC publishes its own status page.",
+   "alternatives": [
+    {
+     "id": "mast",
+     "for": "query",
+     "limits": "Hubble and JWST data only."
+    }
+   ],
+   "not_checked": "Not checked by us. CADC publishes its own status page."
+  },
+  {
+   "id": "datalab",
+   "name": "Astro Data Lab",
+   "group": "b",
+   "rate_basis": "The Data Lab manual documents client and command-line interfaces.",
+   "policy": "No request limit found.",
+   "alternatives": [
+    {
+     "id": "gavo",
+     "limits": "Gaia DR3 and DR4 with fewer columns than the full table. Uploads to 20 MB.",
+     "keep_it_small": true
+    },
+    {
+     "id": "mast",
+     "limits": "Gaia DR3 and the TESS Input Catalog, which also gives 2MASS names. Results to about 500,000 rows."
+    },
+    {
+     "id": "gaia-esa",
+     "limits": "The full Gaia tables. Without an account you share one queue of 150 and get at most 50,000 rows; a free account lifts the row limit."
+    }
+   ],
+   "query": {
+    "state": "working",
+    "since": "2026-12-24T05:19:09Z",
+    "worked": 1,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:19:09Z",
+    "stale_after": "2026-12-24T07:49:09Z",
+    "locations": {
+     "github": {
+      "state": "working",
+      "since": "2026-12-24T05:19:09Z",
+      "worked": 1,
+      "of": 1,
+      "checked": "2026-12-24T05:19:09Z",
+      "fresh": true,
+      "last": {
+       "seconds": 12.4,
+       "object": "3C 454.3",
+       "http": 200,
+       "outcome": "ok"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "scix",
+   "name": "SciX (formerly ADS)",
+   "group": "a",
+   "rate_basis": "Needs a personal token.",
+   "url": "https://scixplorer.org",
+   "off_reason": "Not checked by us. A real search needs a personal token.",
+   "alternatives": [
+    {
+     "id": "arxiv",
+     "limits": "Preprints only, and no citation data."
+    }
+   ],
+   "not_checked": "Not checked by us. A real search needs a personal token."
+  },
+  {
+   "id": "arxiv",
+   "name": "arXiv",
+   "group": "a",
+   "rate_basis": "arXiv's API terms allow one request every three seconds.",
+   "official": {
+    "url": "https://status.arxiv.org/",
+    "name": "arXiv's status page"
+   },
+   "policy": "One request every three seconds, one connection at a time.",
+   "policy_url": "https://info.arxiv.org/help/api/tou.html",
+   "alternatives": [
+    {
+     "id": "scix",
+     "limits": "Not checked by us. Links to publishers' copies and to arXiv."
+    }
+   ],
+   "query": {
+    "state": "working",
+    "since": "2026-12-24T05:18:57Z",
+    "worked": 1,
+    "of": 1,
+    "disagree": false,
+    "checked": "2026-12-24T05:18:57Z",
+    "stale_after": "2026-12-24T07:48:57Z",
+    "locations": {
+     "github": {
+      "state": "working",
+      "since": "2026-12-24T05:18:57Z",
+      "worked": 1,
+      "of": 1,
+      "checked": "2026-12-24T05:18:57Z",
+      "fresh": true,
+      "last": {
+       "seconds": 0.1,
+       "http": 200,
+       "outcome": "ok"
+      }
+     }
+    }
+   }
+  }
+ ]
+}
